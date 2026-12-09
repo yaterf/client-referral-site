@@ -278,9 +278,10 @@
        CONFIG: paste your Make (Integromat) webhook URL here.
        Get it from the "Custom webhook" module in your scenario.
        ========================================================= */
-    // Make.com webhook (Client Referral Landing scenario -> Gmail relay -> LeadSimple).
+    // Lead endpoint: the PMI lead-forms Cloudflare Worker creates the LeadSimple lead
+    // (Client Referral source). It replaced Make.com on 2026-11-20.
     // Everything except the Name lands in the LeadSimple lead's comments, by design.
-    var MAKE_WEBHOOK_URL = "https://hook.us2.make.com/irvr5tv78xiedfpkfo657mxcn47xnlv8";
+    var LEAD_ENDPOINT_URL = "https://client-referral-leadsimple.taylor-9a1.workers.dev/client-referral";
 
     var form        = document.getElementById("referForm");
     var submitBtn   = document.getElementById("submitBtn");
@@ -327,7 +328,7 @@
                   (val("referral_notes") ? " Notes: " + val("referral_notes") : "")
       };
 
-      fetch(MAKE_WEBHOOK_URL, {
+      fetch(LEAD_ENDPOINT_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
